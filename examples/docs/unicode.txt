@@ -1,0 +1,4 @@
+Multilingual example
+الاسترجاع النصي يختار المقاطع المطابقة للكلمات.
+Les passages cités gardent leurs numéros de ligne.
+Café, résumé, and naïve are preserved as UTF-8 text.

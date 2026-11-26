@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cantalop-context-pack"
+version = "0.1.0"
+description = "Offline BM25 search and strictly bounded, cited context packs from local text files."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "CantalopApps contributors"}]
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX",
+  "Topic :: Text Processing :: Indexing",
+]
+
+[project.scripts]
+context-pack = "context_pack.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

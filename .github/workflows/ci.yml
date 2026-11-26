@@ -1,0 +1,35 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit and CLI tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Install build tools
+        run: python -m pip install setuptools wheel
+      - name: Build and install wheel
+        run: |
+          python -m pip wheel . --no-deps --no-build-isolation --wheel-dir dist
+          python -m pip install --no-deps dist/*.whl
+      - name: Exercise installed CLI
+        run: |
+          context-pack --version
+          context-pack index examples/docs --out "$RUNNER_TEMP/context-index.json"
+          context-pack search "$RUNNER_TEMP/context-index.json" 'retrieval source citations' --format json --out "$RUNNER_TEMP/search.json"
+          context-pack pack "$RUNNER_TEMP/context-index.json" 'retrieval source citations' --budget 1200 --format json --out "$RUNNER_TEMP/context.json"
+          python -c 'import json, os; from pathlib import Path; text = (Path(os.environ["RUNNER_TEMP"]) / "context.json").read_text(encoding="utf-8"); assert len(text) <= 1200; assert json.loads(text)["excerpts"]'
