@@ -9,7 +9,7 @@ description = "Offline BM25 search and strictly bounded, cited context packs fro
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "CantalopApps contributors"}]
+authors = [{name = "Git-Deoloper"}]
 dependencies = []
 classifiers = [
   "Programming Language :: Python :: 3",
